@@ -47,6 +47,7 @@ After any exit, the symbol sits out a 2-bar cooldown.
    equity, marked as filler so it exits within 2 bars. This keeps a
    quiet run from being decided by inactivity alone.
 
+An empty or malformed batch (no bars) is ignored with no orders, so the bot never trades on stale closes.
 Every order sent counts toward the activity total. Decisions use only
 closes up to and including the current bar; there is no clock, no
 environment access, and no randomness, so two runs on the same data

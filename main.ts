@@ -103,6 +103,9 @@ function inCooldown(symbol: string, rel: number): boolean {
 
 await runBars({
   onBatch(state: BarsState, batch: Batch): OrderInput[] {
+    // Defensive guard: an empty/malformed batch carries no new closes, so
+    // never trade (or mutate history) on stale prices — just do nothing.
+    if (!batch.bars || batch.bars.length === 0) return [];
     recordCloses(state, batch);
     if (state.warmingUp) return [];
 
